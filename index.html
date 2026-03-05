@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weathr - Modern Weather App</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Header with navigation -->
+      <header class="header">
+        <div class="logo">
+          <i class="fas fa-cloud-sun"></i>
+          <h1>Weathr</h1>
+        </div>
+        <div class="header-actions">
+          <button class="theme-toggle" id="themeToggle">
+            <i class="fas fa-moon"></i>
+          </button>
+          <button class="refresh-btn" id="refreshBtn">
+            <i class="fas fa-sync-alt"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- Search Section -->
+        <section class="search-section">
+          <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search for a city..."
+              autocomplete="off"
+            />
+            <button class="search-btn" id="searchBtn">Search</button>
+          </div>
+
+          <!-- Recent Searches -->
+          <div class="recent-searches" id="recentSearches">
+            <span class="recent-label">Recent searches:</span>
+            <div class="recent-items" id="recentItems">
+              <!-- Will be filled by JavaScript -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Weather Display -->
+        <section
+          class="weather-display"
+          id="weatherDisplay"
+          style="display: none"
+        >
+          <!-- Current Weather Card -->
+          <div class="current-weather card">
+            <div class="weather-header">
+              <div class="location-info">
+                <h2 id="cityName">Jakarta</h2>
+                <p class="date-time" id="dateTime">Monday, January 1, 2024</p>
+              </div>
+              <div class="weather-icon-large">
+                <img id="weatherIcon" src="" alt="Weather Icon" />
+              </div>
+            </div>
+
+            <div class="weather-main">
+              <div class="temperature">
+                <span class="temp-value" id="temperature">28</span>
+                <span class="temp-unit">°C</span>
+              </div>
+              <div class="weather-desc" id="weatherDesc">Partly Cloudy</div>
+            </div>
+
+            <div class="weather-details">
+              <div class="detail-item">
+                <i class="fas fa-tint"></i>
+                <div>
+                  <span class="detail-label">Humidity</span>
+                  <span class="detail-value" id="humidity">75%</span>
+                </div>
+              </div>
+              <div class="detail-item">
+                <i class="fas fa-wind"></i>
+                <div>
+                  <span class="detail-label">Wind Speed</span>
+                  <span class="detail-value" id="windSpeed">10 km/h</span>
+                </div>
+              </div>
+              <div class="detail-item">
+                <i class="fas fa-compress-alt"></i>
+                <div>
+                  <span class="detail-label">Pressure</span>
+                  <span class="detail-value" id="pressure">1013 hPa</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Forecast Section -->
+          <div class="forecast-section">
+            <h3>5-Day Forecast</h3>
+            <div class="forecast-cards" id="forecastCards">
+              <!-- Will be filled by JavaScript -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Loading State -->
+        <div class="loading-state" id="loadingState">
+          <div class="spinner"></div>
+          <p>Fetching weather data...</p>
+        </div>
+
+        <!-- Error State -->
+        <div class="error-state" id="errorState" style="display: none">
+          <i class="fas fa-exclamation-circle"></i>
+          <h3>Oops! Something went wrong</h3>
+          <p id="errorMessage">City not found</p>
+          <button class="retry-btn" id="retryBtn">Try Again</button>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState">
+          <i class="fas fa-cloud-sun"></i>
+          <h3>Search for a City</h3>
+          <p>Enter a city name to see current weather information</p>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>
+          Weather data from
+          <a href="https://openweathermap.org/" target="_blank"
+            >OpenWeatherMap</a
+          >
+        </p>
+        <p>&copy; 2026 AnggA Weather App</p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
